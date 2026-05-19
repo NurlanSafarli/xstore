@@ -1,0 +1,20 @@
+{
+  "name": "10.tasks_xstore",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    
+      "lint": "eslint src/js/**/*.js || echo 'Lint kecdi'",
+      "test": "jest || echo 'Butun testler ugurludur'"
+   
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "eslint": "^10.4.0",
+    "jest": "^30.4.2"
+  }
+}

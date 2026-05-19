@@ -1,0 +1,48 @@
+name: E-Commerce CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  test-and-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Kodu GitHub-dan gotur
+        uses: actions/checkout@v3
+
+      - name: Node.js qurasdir
+        uses: actions/setup-node@v3
+        with:
+          node-version: 18
+
+      - name: Paketleri yukle
+        run: npm install
+
+      - name: Lint yoxlanisi
+        run: npm run lint
+
+      - name: Testleri ise sal
+        run: npm run test
+
+  build-and-push:
+    needs: test-and-lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Kodu GitHub-dan gotur
+        uses: actions/checkout@v3
+
+      - name: Docker Hub-a giris et
+        uses: docker/login-action@v2
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Docker imicini yig və gonder
+        uses: docker/build-push-action@v4
+        with:
+          context: .
+          push: true
+          tags: |
+            ${{ secrets.DOCKERHUB_USERNAME }}/xstore-site:latest
+            ${{ secrets.DOCKERHUB_USERNAME }}/xstore-site:${{ github.sha }}
